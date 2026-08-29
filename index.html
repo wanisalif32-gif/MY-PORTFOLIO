@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salif — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --surface:#111B2E;
+    --surface-2:#152238;
+    --border:#22314C;
+    --text:#E7ECF3;
+    --text-dim:#8FA0B8;
+    --teal:#5EEAD4;
+    --teal-dim:#2A6E63;
+    --amber:#F5B942;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+  a{color:var(--teal);text-decoration:none;}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 32px;}
+ 
+  /* Background grid */
+  .bg-grid{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.25;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+ 
+  /* Nav */
+  nav{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:15px;color:var(--text);}
+  .logo span{color:var(--teal);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav a{font-size:14px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;transition:color .2s;}
+  nav a:hover{color:var(--teal);}
+ 
+  /* Hero */
+  .hero{padding:96px 0 64px;position:relative;}
+  .hero-tag{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);
+    display:flex;align-items:center;gap:8px;margin-bottom:20px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);
+    box-shadow:0 0 0 0 rgba(94,234,212,0.5);animation:pulse 2s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(94,234,212,0.45);}
+    70%{box-shadow:0 0 0 8px rgba(94,234,212,0);}
+    100%{box-shadow:0 0 0 0 rgba(94,234,212,0);}
+  }
+  .hero h1{font-size:56px;line-height:1.05;margin-bottom:16px;}
+  .hero h1 .accent{color:var(--teal);}
+  .hero p.lead{font-size:18px;color:var(--text-dim);max-width:560px;margin-bottom:32px;}
+  .hero-cta{display:flex;gap:14px;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px 22px;border-radius:var(--radius);
+    border:1px solid var(--border);transition:all .2s;
+  }
+  .btn-primary{background:var(--teal);color:#04211C;border-color:var(--teal);font-weight:500;}
+  .btn-primary:hover{background:#7FF2DE;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+ 
+  /* Network canvas signature */
+  #network{width:100%;height:260px;display:block;margin-top:56px;border-radius:var(--radius);
+    border:1px solid var(--border);background:var(--surface);}
+ 
+  /* Section shell */
+  section{padding:72px 0;border-top:1px solid var(--border);}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+  section h2{font-size:30px;margin-bottom:28px;}
+ 
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start;}
+  .about-grid p{color:var(--text-dim);margin-bottom:16px;font-size:15.5px;}
+  .facts{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;}
+  .facts dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px;}
+  .facts dt{color:var(--text-dim);font-family:'JetBrains Mono',monospace;}
+  .facts dd{color:var(--text);}
+ 
+  /* Skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .skill-card h3{font-size:15px;color:var(--teal);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--surface-2);
+    border:1px solid var(--border);color:var(--text-dim);padding:5px 10px;border-radius:6px;}
+ 
+  /* Interests */
+  .interest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+  .interest{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:18px;font-size:14.5px;color:var(--text-dim);}
+  .interest b{display:block;color:var(--text);font-size:15px;margin-bottom:4px;font-weight:500;}
+ 
+  /* Achievements */
+  .ach-list{display:flex;flex-direction:column;gap:0;}
+  .ach{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border);}
+  .ach:last-child{border-bottom:none;}
+  .ach-marker{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:13px;min-width:70px;}
+  .ach-body b{display:block;font-size:15.5px;margin-bottom:4px;font-weight:500;}
+  .ach-body span{color:var(--text-dim);font-size:14px;}
+ 
+  /* Goal */
+  .goal-box{background:var(--surface);border-left:3px solid var(--teal);border-radius:0 12px 12px 0;
+    padding:28px 32px;font-size:17px;color:var(--text-dim);}
+  .goal-box b{color:var(--text);}
+ 
+  /* Projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .proj-card{background:var(--surface);border:1px dashed var(--border);border-radius:12px;padding:22px;
+    color:var(--text-dim);font-size:14px;}
+  .proj-card h3{color:var(--text);font-size:16px;margin-bottom:8px;}
+ 
+  /* Footer / contact */
+  footer{padding:56px 0;text-align:center;border-top:1px solid var(--border);}
+  footer p{color:var(--text-dim);font-size:14px;margin-bottom:14px;}
+  .socials{display:flex;justify-content:center;gap:20px;}
+  .socials a{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text-dim);border:1px solid var(--border);
+    padding:8px 16px;border-radius:8px;}
+  .socials a:hover{color:var(--teal);border-color:var(--teal);}
+ 
+  @media(max-width:720px){
+    .hero h1{font-size:38px;}
+    .about-grid{grid-template-columns:1fr;}
+    nav ul{gap:14px;}
+    nav a{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+ 
+<nav>
+  <div class="wrap">
+    <div class="logo">salif<span>.</span>dev</div>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#interests">interests</a></li>
+      <li><a href="#achievements">achievements</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+ 
+<header class="hero wrap">
+  <div class="hero-tag"><span class="dot"></span>available for school projects & collaborations</div>
+  <h1>Hi, I'm Salif —<br>I build things with <span class="accent">code</span>.</h1>
+  <p class="lead">Class 9 student with a growing foundation in web development, databases, and networking. I learn best by building, breaking, and improving.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View my work</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  </div>
+  <canvas id="network"></canvas>
+</header>
+ 
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">// about me</div>
+    <h2>Curious by nature, technical by practice</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a student with a strong interest in computer science, programming, and information technology. I enjoy learning how technology works and turning ideas into practical projects through code.</p>
+        <p>I'm particularly interested in web development, and I like experimenting with websites, forms, databases, and different programming concepts. Beyond coding, I follow cybersecurity, networking, gaming, science, geography, and current affairs closely.</p>
+        <p>I believe technology is best learned by building, experimenting, making mistakes, and improving — so this site itself is part of that process.</p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt>Grade</dt><dd>Class 9</dd>
+          <dt>Focus</dt><dd>Web development & IT</dd>
+          <dt>Learning</dt><dd>HTML, CSS, JS, DBMS, networking</dd>
+          <dt>Competitions</dt><dd>NSO, IMO</dd>
+          <dt>Goal</dt><dd>Career in technology & CS</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// skills</div>
+    <h2>What I'm building with</h2>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <h3>Web development</h3>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Data</h3>
+        <div class="tags"><span class="tag">Databases</span><span class="tag">DBMS</span><span class="tag">Forms</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>Systems</h3>
+        <div class="tags"><span class="tag">Networking</span><span class="tag">Cybersecurity basics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="interests">
+  <div class="wrap">
+    <div class="eyebrow">// interests</div>
+    <h2>What I care about</h2>
+    <div class="interest-grid">
+      <div class="interest"><b>Programming & web dev</b>Building and experimenting with projects</div>
+      <div class="interest"><b>Information technology</b>How systems and tech actually work</div>
+      <div class="interest"><b>Databases & DBMS</b>Structuring and querying data</div>
+      <div class="interest"><b>Cybersecurity & networking</b>How systems stay connected and secure</div>
+      <div class="interest"><b>Gaming & technology</b>Following where tech is headed</div>
+      <div class="interest"><b>Academics & competitive exams</b>NSO, IMO, and challenging myself</div>
+      <div class="interest"><b>Public speaking</b>Confidence in front of others</div>
+      <div class="interest"><b>Building new projects</b>Learning by doing</div>
+    </div>
+  </div>
+</section>
+ 
+<section id="achievements">
+  <div class="wrap">
+    <div class="eyebrow">// achievements</div>
+    <h2>Competitions & experiences</h2>
+    <div class="ach-list">
+      <div class="ach">
+        <div class="ach-marker">NSO</div>
+        <div class="ach-body"><b>National Science Olympiad</b><span>Participated in the academic competition, testing and sharpening my science fundamentals.</span></div>
+      </div>
+      <div class="ach">
+        <div class="ach-marker">IMO</div>
+        <div class="ach-body"><b>International Mathematical Olympiad</b><span>Took part in the competitive exam, building problem-solving and analytical thinking skills.</span></div>
+      </div>
+      <div class="ach">
+        <div class="ach-marker">Events</div>
+        <div class="ach-body"><b>School representative</b><span>Represented my school in events involving students and delegates from other schools, building confidence in public speaking and interaction.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">// projects</div>
+    <h2>Things I'm working on</h2>
+    <div class="proj-grid">
+      <div class="proj-card"><h3>Project coming soon</h3>Swap this card for your first web project — add a title, short description, and a link.</div>
+      <div class="proj-card"><h3>Project coming soon</h3>A database or form-driven project is a great second addition here.</div>
+      <div class="proj-card"><h3>Project coming soon</h3>A small networking or security experiment could round this section out.</div>
+    </div>
+  </div>
+</section>
+ 
+<section id="goal">
+  <div class="wrap">
+    <div class="eyebrow">// goal</div>
+    <h2>Where this is going</h2>
+    <div class="goal-box">
+      My goal is to become a <b>highly skilled technology professional</b> and keep improving through projects, experimentation, and continuous learning. I want this portfolio to reflect not only what I've learned, but what I'm capable of building.
+    </div>
+  </div>
+</section>
+ 
+<footer id="contact">
+  <div class="wrap">
+    <p>Want to collaborate on a project or just say hi?</p>
+    <div class="socials">
+      <a href="mailto:wanisalif32@gmail.com">Email</a>
+      <a href="https://github.com/wanisalif32-gif">GitHub</a>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  const canvas = document.getElementById('network');
+  const ctx = canvas.getContext('2d');
+  function resize(){
+    canvas.width = canvas.clientWidth * devicePixelRatio;
+    canvas.height = canvas.clientHeight * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+ 
+  const labels = ['HTML','CSS','JS','DBMS','Networking','Security','Web'];
+  let nodes = [];
+  function initNodes(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    nodes = labels.map((label,i)=>({
+      label,
+      x: Math.random()*w,
+      y: Math.random()*h,
+      vx: (Math.random()-0.5)*0.25,
+      vy: (Math.random()-0.5)*0.25
+    }));
+  }
+  initNodes();
+  window.addEventListener('resize', initNodes);
+ 
+  function draw(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    ctx.clearRect(0,0,w,h);
+ 
+    nodes.forEach(n=>{
+      n.x += n.vx; n.y += n.vy;
+      if(n.x<20||n.x>w-20) n.vx*=-1;
+      if(n.y<20||n.y>h-20) n.vy*=-1;
+    });
+ 
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i], b=nodes[j];
+        const d = Math.hypot(a.x-b.x, a.y-b.y);
+        if(d < 190){
+          ctx.strokeStyle = `rgba(94,234,212,${0.22*(1-d/190)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.stroke();
+        }
+      }
+    }
+ 
+    nodes.forEach(n=>{
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,3.5,0,Math.PI*2);
+      ctx.fillStyle = '#5EEAD4';
+      ctx.fill();
+      ctx.font = '11px JetBrains Mono, monospace';
+      ctx.fillStyle = 'rgba(231,236,243,0.65)';
+      ctx.fillText(n.label, n.x+8, n.y+4);
+    });
+ 
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
+ 
